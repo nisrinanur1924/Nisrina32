@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Dark</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0e0f0f;
+  color:#eaeaea;
+  padding-top:70px;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  height:70px;
+  background:rgba(18,20,20,0.7);
+  backdrop-filter:blur(10px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  z-index:10;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+nav h1{color:#f4b400;}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:25px;
+}
+
+nav ul li a{
+  color:#eaeaea;
+  text-decoration:none;
+  position:relative;
+}
+
+nav ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:#f4b400;
+  transition:0.3s;
+}
+
+nav ul li a:hover::after{width:100%;}
+
+/* HERO */
+.hero{
+  min-height:calc(100vh - 70px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:25px;
+  animation:fadeUp 1s ease;
+}
+
+.hero img{
+  width:260px;
+  height:320px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.hero-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:80px;
+}
+
+.hero-text span{color:#f4b400;}
+
+.hero-text p{
+  max-width:500px;
+  font-size:14px;
+  color:#bbb;
+}
+
+/* BUTTON CV */
+.btn-group{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn-cv{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 20px;
+  background:#f4b400;
+  color:#000;
+  text-decoration:none;
+  border-radius:25px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.btn-cv:hover{
+  background:#ffd54f;
+  transform:scale(1.05);
+}
+
+/* ABOUT */
+.about{
+  padding:100px 40px;
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.about h2{
+  font-size:60px;
+  color:#f4b400;
+  font-family:'Playfair Display';
+}
+
+.education{
+  background:#1a1c1c;
+  padding:25px;
+  border-radius:10px;
+}
+
+.education h3{
+  color:#f4b400;
+  margin-bottom:10px;
+}
+
+.education p{
+  color:#bbb;
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+/* EXPERIENCE */
+.experience{
+  background:#121414;
+  padding:80px 40px;
+}
+
+.experience-grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:40px;
+}
+
+.block{
+  background:#1a1c1c;
+  padding:25px;
+  border-radius:8px;
+}
+
+/* SKILLS */
+.skills{
+  padding:80px 40px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.skills-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.skill-item{
+  background:#1a1c1c;
+  padding:20px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.skill-item h3{
+  color:#f4b400;
+  margin-bottom:10px;
+}
+
+.skill-item p{
+  font-size:14px;
+  color:#bbb;
+}
+
+.skill-item:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* CERTIFICATES */
+.certificates{
+  padding:80px 40px;
+  max-width:1100px;
+  margin:auto;
+  text-align:center;
+}
+
+.certificates h2{
+  font-size:50px;
+  color:#f4b400;
+  margin-bottom:30px;
+  font-family:'Playfair Display';
+}
+
+.certificate-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.certificate-card{
+  background:#1a1c1c;
+  border-radius:10px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.certificate-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.certificate-card p{
+  padding:15px;
+}
+
+.certificate-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* CONTACT */
+.contact{
+  padding:80px 40px;
+  max-width:1100px;
+  margin:auto;
+  text-align:center;
+}
+
+.contact h2{
+  font-size:50px;
+  color:#f4b400;
+  margin-bottom:30px;
+  font-family:'Playfair Display';
+}
+
+.contact-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.contact-item{
+  background:#1a1c1c;
+  padding:20px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.contact-item h3{
+  color:#f4b400;
+  margin-bottom:10px;
+}
+
+.contact-item p, .contact-item a{
+  color:#bbb;
+  font-size:14px;
+  text-decoration:none;
+}
+
+.contact-item a:hover{
+  color:#f4b400;
+}
+
+.contact-item:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* FOOTER */
+footer{
+  background:#121414;
+  text-align:center;
+  padding:20px;
+  color:#888;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about{grid-template-columns:1fr;text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>Nisrina Nur Aini</h1>
+  <ul>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <img src="profile1.png">
+    <div class="hero-text">
+      <h2>PORTO<span>FOLIO</span></h2>
+      <p>Lulusan TKJ yang fokus di networking dan IT.</p>
+
+      <div class="btn-group">
+        <a href="CV.pdf" download class="btn-cv">Download CV</a>
+        <a href="CV.pdf" target="_blank" class="btn-cv">View CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <h2>Hello,<br>I'm Nisrina</h2>
+    <p>Saya adalah lulusan Teknik Komputer dan Jaringan yang memiliki minat di bidang komputer dan teknologi informasi serta memiliki kemampuan dasar instalasi, konfigurasi, dan troubleshooting jaringan.</p>
+  </div>
+
+  <div class="education">
+    <h3>Pendidikan</h3>
+    <p>SMK Negeri 1 Nglegok</p>
+    <p>Teknik Komputer dan Jaringan</p>
+    <p>2023 - 2026</p>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="experience-grid">
+    <div class="block">
+      <h3>Experience</h3>
+      <p>PKL di PT. Trisula Media Data selama 6 bulan.</p>
+      <p>Instalasi jaringan, konfigurasi router, access point, dan troubleshooting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Skills</h2>
+  <div class="skills-list">
+    <div class="skill-item"><h3>Website Programming</h3><p>HTML, CSS, dan JavaScript dasar, Pembuatan website sederhana</p></div>
+    <div class="skill-item"><h3>Mikrotik</h3><p>Dasar jaringan komputer, Routing statis dinamis, Wireless, Cabling </p></div>
+    <div class="skill-item"><h3>Linux</h3><p>Penggunaan dasar Linux, Debian, DNS Server, Apache.</p></div>
+  </div>
+</section>
+
+<section class="certificates" id="certificates">
+  <h2>Certificate</h2>
+  <div class="certificate-grid">
+    <div class="certificate-card"><img src="python.png"><p>Python</p></div>
+    <div class="certificate-card"><img src="network.png"><p>Network</p></div>
+    <div class="certificate-card"><img src="linux.png"><p>Linux</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact</h2>
+  <div class="contact-container">
+
+    <div class="contact-item">
+      <h3>Email</h3>
+      <a href="mailto:nurnisrina570@gmail.com?subject=Kerjasama&body=Halo, saya tertarik dengan portfolio Anda">
+        nurnisrina570@gmail.com
+      </a>
+    </div>
+
+    <div class="contact-item">
+      <h3>WhatsApp</h3>
+      <a href="https://wa.me/6285735063765" target="_blank">
+        Chat WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-item">
+      <h3>Alamat</h3>
+      <p>Ds. Kemloko 002/001, Nglegok, Blitar, Jawa Timur</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Portfolio Nisrina
+</footer>
+
+</body>
+</html>
